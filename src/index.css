@@ -1,0 +1,141 @@
+@import '@arcgis/core/assets/esri/themes/light/main.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --awasr-purple: #74158C;
+  --awasr-magenta: #AD008B;
+  --awasr-teal: #009CA6;
+  --awasr-midnight: #0F152A;
+  --awasr-bg: #EAF0F8;
+  --awasr-surface: rgba(255, 255, 255, 0.72);
+  --awasr-text: #0F172A;
+  --awasr-muted: #475569;
+  --awasr-border: rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #EAF0F8;
+    background-image:
+      radial-gradient(ellipse 65% 55% at 10% 8%, rgba(116, 21, 140, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 55% at 92% 10%, rgba(0, 156, 166, 0.17) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 45% at 55% 92%, rgba(173, 0, 139, 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 22% 75%, rgba(37, 99, 235, 0.09) 0%, transparent 60%),
+      linear-gradient(135deg, #EEF3FB 0%, #E7EEF8 50%, #EDF4FA 100%);
+    background-attachment: fixed;
+    color: var(--awasr-text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek crystal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Esri ArcGIS View overrides */
+.esri-view,
+.esri-view-surface {
+  outline: none !important;
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.esri-ui .esri-attribution {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+}
+
+.esri-scale-bar__bar-container {
+  font-size: 10px;
+}
+
+/* Modern Sculpted Crystal Card System applied uniformly across all 30 screens */
+.card-fresh,
+.shadow-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.62) 100%) !important;
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 10px 32px -10px rgba(15, 23, 42, 0.08),
+    0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.shadow-elevated {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 20px 48px -12px rgba(15, 23, 42, 0.22),
+    0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+@keyframes fiberTraceFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.trace-flow-line {
+  stroke-dasharray: 10 10;
+  animation: fiberTraceFlow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trace-flow-line {
+    animation: none;
+  }
+  .card-fresh,
+  .shadow-panel {
+    transition: none;
+  }
+}
+
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+  .card-fresh,
+  .shadow-panel {
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    border-color: #E2E8F0 !important;
+  }
+}
